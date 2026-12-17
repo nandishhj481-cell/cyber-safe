@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyber Safe</title>
+<style>
+  :root { --bg:#f5f7f8; --card:#fff; --ink:#0f1b2d; --mute:#52606f; --line:#d5dde3; --brand:#0b6e79; --hi:#b4232f; --mid:#9a5b00; --lo:#1f7a4d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0e1620; --card:#16212d; --ink:#e8eef3; --mute:#9db0bf; --line:#2b3a49; --brand:#3cc3d1; --hi:#ff8b94; --mid:#f2b24c; --lo:#6fd3a0; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui, sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; padding:16px; }
+  h1 { font-size:1.5rem; line-height:1.25; margin:0 0 6px; }
+  .sub { color:var(--mute); margin:0; }
+  nav { display:flex; overflow-x:auto; border-bottom:1px solid var(--line); margin:16px 0; }
+  nav button { flex:none; background:none; border:0; border-bottom:3px solid transparent; color:var(--mute); font:inherit; font-weight:700; padding:10px 12px; }
+  nav button.on { color:var(--ink); border-color:var(--brand); }
+  section { display:none; }
+  section.on { display:block; }
+  textarea { width:100%; min-height:150px; padding:12px; font:inherit; border:2px solid var(--line); border-radius:8px; background:var(--card); color:var(--ink); }
+  button { font:inherit; }
+  .go { background:var(--brand); color:var(--bg); border:0; border-radius:8px; padding:12px 20px; font-weight:700; }
+  .ghost { background:none; border:1px solid var(--line); color:var(--ink); border-radius:8px; padding:8px 12px; margin:4px 4px 4px 0; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; margin-top:16px; }
+  .bar { height:16px; background:var(--line); border-radius:8px; overflow:hidden; margin:8px 0; }
+  .bar div { height:100%; width:0; transition:width .5s; }
+  .big { font-size:2.4rem; font-weight:700; line-height:1.1; }
+  .high { color:var(--hi); } .mid { color:var(--mid); } .low { color:var(--lo); }
+  ul.find { padding-left:20px; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; margin-top:12px; }
+  summary { font-weight:700; cursor:pointer; }
+  .opt { display:block; width:100%; text-align:left; background:var(--card); color:var(--ink); border:1px solid var(--line); border-radius:8px; padding:10px; margin-top:6px; }
+  .opt.ok { border-color:var(--lo); border-width:2px; }
+  .opt.no { border-color:var(--hi); border-width:2px; }
+  .why { color:var(--mute); font-size:.92rem; margin:6px 0 0; }
+  .q { margin-top:18px; }
+  small, .hint { color:var(--mute); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Cyber Safe: spot phishing, digital arrest scams and fake apps</h1>
+<p class="sub">Paste a suspicious message or link to get a risk score. Everything runs on your device; nothing is sent or stored.</p>
+
+<nav id="tabs">
+  <button data-tab="check" class="on">Check a message</button>
+  <button data-tab="learn">Learn</button>
+  <button data-tab="quiz">Quiz</button>
+  <button data-tab="report">Report fraud</button>
+</nav>
+
+<!-- TAB 1: CHECK -->
+<section id="check" class="on">
+  <label for="inp" class="hint">Paste an SMS, WhatsApp message, email text or link</label>
+  <textarea id="inp" placeholder="Example: Dear customer, your SBI account will be blocked today. Update KYC at http://sbi-kyc-update.xyz/login"></textarea>
+  <p>
+    <button class="go" id="scan">Check risk</button>
+    <button class="ghost" id="clr">Clear</button>
+  </p>
+  <div>
+    <span class="hint">Try an example:</span><br>
+    <button class="ghost ex" data-t="Your SBI account will be blocked. Update KYC immediately at http://sbi-kyc-update.xyz/login">Fake bank KYC</button>
+    <button class="ghost ex" data-t="This is CBI officer. A parcel in your name contains illegal drugs. Stay on the video call and do not tell anyone. Transfer money to the RBI safe account.">Digital arrest</button>
+    <button class="ghost ex" data-t="RTO challan pending. Install RTO_Challan.apk from http://192.168.4.21/RTO_Challan.apk">Fake APK</button>
+    <button class="ghost ex" data-t="Hi, the family dinner is at 8 pm on Saturday. Let me know if you are coming.">Normal message</button>
+  </div>
+  <div id="out"></div>
+</section>
+
+<!-- TAB 2: LEARN -->
+<section id="learn">
+  <details open>
+    <summary>Phishing</summary>
+    <p>Fake emails, SMS and links that trick you into entering passwords, card details or OTPs.</p>
+    <b>Warning signs</b>
+    <ul>
+      <li>Urgent or threatening tone</li>
+      <li>Link address does not match the real brand</li>
+      <li>Asks for OTP, PIN or password</li>
+      <li>Generic greeting like "Dear customer" and spelling mistakes</li>
+    </ul>
+    <b class="low">Do</b>
+    <ul>
+      <li>Type the official website yourself</li>
+      <li>Check the full link before tapping</li>
+      <li>Report the message and delete it</li>
+    </ul>
+    <b class="high">Don't</b>
+    <ul>
+      <li>Do not click links in unexpected SMS</li>
+      <li>Do not enter details after clicking</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Digital arrest scams</summary>
+    <p>Criminals pose as police, CBI or customs on video calls and keep you scared and isolated until you pay.</p>
+    <b>Warning signs</b>
+    <ul>
+      <li>Claims a parcel or SIM in your name is linked to a crime</li>
+      <li>Fake uniform or office on a video call</li>
+      <li>"Do not tell anyone" and "stay on the call"</li>
+      <li>Demands money for verification or a "safe account"</li>
+    </ul>
+    <b class="low">Do</b>
+    <ul>
+      <li>Hang up and call a family member</li>
+      <li>Call 1930 to report</li>
+      <li>Remember: no agency arrests anyone by video call</li>
+    </ul>
+    <b class="high">Don't</b>
+    <ul>
+      <li>Do not transfer money</li>
+      <li>Do not share Aadhaar, bank details or OTP</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>Malicious apps</summary>
+    <p>Fake APK files such as "bank KYC.apk" or "RTO challan.apk" that steal OTPs, contacts and banking data.</p>
+    <b>Warning signs</b>
+    <ul>
+      <li>Sent on WhatsApp or SMS as a file or link</li>
+      <li>Asks for SMS, accessibility or screen-sharing permission</li>
+      <li>Not available on the Google Play Store</li>
+    </ul>
+    <b class="low">Do</b>
+    <ul>
+      <li>Install only from the Google Play Store</li>
+      <li>Check app permissions</li>
+      <li>Uninstall unknown apps and call 1930 if you used one</li>
+    </ul>
+    <b class="high">Don't</b>
+    <ul>
+      <li>Do not open .apk files from chats</li>
+      <li>Do not turn on "install unknown apps"</li>
+    </ul>
+  </details>
+</section>
+
+<!-- TAB 3: QUIZ -->
+<section id="quiz">
+  <div id="quizbox"></div>
+</section>
+
+<!-- TAB 4: REPORT -->
+<section id="report">
+  <div class="panel">
+    <div class="big high">1930</div>
+    <p>National Cyber Crime Helpline. Call it immediately if money has left your account. The first hour matters most.</p>
+  </div>
+  <h2>If you have been scammed</h2>
+  <ol>
+    <li>Call <b>1930</b> and tell them the amount, time, and the account or UPI ID you paid.</li>
+    <li>Call your bank and ask to block the card or UPI and flag the transaction.</li>
+    <li>File a complaint at <b>cybercrime.gov.in</b> with screenshots, phone numbers, links and payment receipts.</li>
+    <li>Do not delete the chat or the app yet. Keep it as evidence, then uninstall any app you were told to install.</li>
+    <li>Change passwords and turn on two-step verification on email, banking and UPI apps.</li>
+  </ol>
+  <h2>Remember</h2>
+  <ul>
+    <li>No police, CBI, customs or court officer arrests anyone over a video call.</li>
+    <li>No genuine officer asks you to pay money to "close a case" or to a "safe account".</li>
+    <li>Hang up, then talk to a family member. Scammers depend on secrecy.</li>
+  </ul>
+  <p class="hint">Report fraud only through official channels: 1930 and cybercrime.gov.in.</p>
+</section>
+
+<p><small>Educational tool from the community project "Cyber Security Awareness Platform for Phishing, Digital Arrest Scams and Malicious Applications". A low score does not prove a message is safe. This tool does not scan devices or remove malware.</small></p>
+
+</div>
+
+<script>
+// ===== TABS =====
+document.querySelectorAll('#tabs button').forEach(function (b) {
+  b.onclick = function () {
+    document.querySelectorAll('#tabs button').forEach(function (x) { x.classList.remove('on'); });
+    document.querySelectorAll('section').forEach(function (s) { s.classList.remove('on'); });
+    b.classList.add('on');
+    document.getElementById(b.getAttribute('data-tab')).classList.add('on');
+  };
+});
+
+// ===== 1. WORD RULES: [pattern, points, reason] =====
+const RULES = [
+  [/digital arrest|arrest warrant/i, 30, 'Arrest threat'],
+  [/\b(cbi|narcotics|customs|police)\b/i, 12, 'Claims to be an authority'],
+  [/(parcel|courier).{0,50}(illegal|drugs|seized)/i, 20, 'Fake parcel story'],
+  [/\botp\b|\bcvv\b|\bpin\b/i, 18, 'Asks for secret codes'],
+  [/urgent|immediately|last warning|within \d+ ?(hours|minutes)/i, 12, 'Urgency'],
+  [/kyc|account.*blocked/i, 15, 'KYC or blocking bait'],
+  [/(update|verify|confirm).{0,20}(kyc|account|details|pan|aadhaar)/i, 15, 'Asks you to update details'],
+  [/\.apk\b|anydesk|teamviewer/i, 22, 'App install or remote access'],
+  [/do not tell|don'?t tell|stay on (the )?(video )?call/i, 22, 'Secrecy and isolation'],
+  [/transfer|safe account|pay.{0,20}(fine|fee|penalty)/i, 18, 'Asks for money'],
+  [/lottery|prize|you have won|lucky draw/i, 12, 'Too-good-to-be-true offer']
+];
+
+// ===== 2. LINK CHECKER =====
+const BRANDS = {
+  sbi: ['sbi.co.in', 'onlinesbi.sbi'],
+  hdfc: ['hdfcbank.com'],
+  icici: ['icicibank.com'],
+  paytm: ['paytm.com'],
+  irctc: ['irctc.co.in']
+};
+
+function checkUrl(raw) {
+  const hits = [];
+  const u = new URL(/^https?:/i.test(raw) ? raw : 'http://' + raw);
+  const host = u.hostname;
+  if (u.protocol === 'http:') hits.push([8, 'Not HTTPS']);
+  if (/^\d+(\.\d+){3}$/.test(host)) hits.push([25, 'IP address as website']);
+  if (raw.includes('@')) hits.push([15, '@ hides real address']);
+  if (/\.(xyz|top|click|icu|online|site|live)$/.test(host)) hits.push([15, 'High-abuse domain ending']);
+  if (/\.apk$/i.test(u.pathname)) hits.push([30, 'Downloads an APK']);
+  for (const b in BRANDS) {
+    if (host.includes(b) && !BRANDS[b].some(function (d) { return host === d || host.endsWith('.' + d); })) {
+      hits.push([32, 'Brand name on unofficial site (' + b + ')']);
+      break;
+    }
+  }
+  return hits;
+}
+
+// ===== 3. SCORE =====
+function analyse(text) {
+  const found = [];
+  RULES.forEach(function (r) { if (r[0].test(text)) found.push([r[1], r[2]]); });
+  const wordHits = found.length;
+  const links = text.match(/(https?:\/\/|www\.)\S+/gi) || [];
+  links.forEach(function (u) {
+    try { checkUrl(u).forEach(function (h) { found.push(h); }); } catch (e) {}
+  });
+  if (found.length >= 4) found.push([10, 'Several warning signs together']);
+  if (links.length > 0 && wordHits > 0) found.push([10, 'Scam wording combined with a link']);
+  return { score: Math.min(100, found.reduce(function (a, f) { return a + f[0]; }, 0)), found: found };
+}
+
+// ===== 4. SHOW RESULT =====
+function show() {
+  const text = document.getElementById('inp').value.trim();
+  const out = document.getElementById('out');
+  if (!text) { out.innerHTML = '<div class="panel">Paste a message first.</div>'; return; }
+  const r = analyse(text);
+  const cls = r.score >= 50 ? 'high' : r.score >= 20 ? 'mid' : 'low';
+  const level = r.score >= 50 ? 'High risk' : r.score >= 20 ? 'Suspicious' : 'Low risk';
+  const color = r.score >= 50 ? 'var(--hi)' : r.score >= 20 ? 'var(--mid)' : 'var(--lo)';
+  const advice = r.score >= 50
+    ? 'Do not click, call back, pay, install anything or share an OTP. Block the sender. If you already acted, call 1930 now.'
+    : r.score >= 20
+    ? 'Be careful. Do not use the link or number in the message. Contact the organisation using its official website.'
+    : 'No strong warning signs found, but this does not prove it is safe. Verify through an official channel if unsure.';
+  out.innerHTML =
+    '<div class="panel">' +
+    '<div class="big ' + cls + '">' + r.score + '<span style="font-size:1rem"> / 100 - ' + level + '</span></div>' +
+    '<div class="bar"><div id="fill" style="background:' + color + '"></div></div>' +
+    '<p>' + advice + '</p>' +
+    '<b>Why this score</b><ul class="find">' +
+    (r.found.length
+      ? r.found.map(function (f) { return '<li>' + f[1] + ' (+' + f[0] + ')</li>'; }).join('')
+      : '<li>No warning signs found</li>') +
+    '</ul><p class="hint">Report fraud at 1930 or cybercrime.gov.in.</p></div>';
+  setTimeout(function () { document.getElementById('fill').style.width = r.score + '%'; }, 30);
+}
+
+document.getElementById('scan').onclick = show;
+document.getElementById('clr').onclick = function () {
+  document.getElementById('inp').value = '';
+  document.getElementById('out').innerHTML = '';
+};
+document.querySelectorAll('.ex').forEach(function (b) {
+  b.onclick = function () {
+    document.getElementById('inp').value = b.getAttribute('data-t');
+    show();
+  };
+});
+
+// ===== QUIZ =====
+const QS = [
+  { q: 'A caller says he is a CBI officer and you are under "digital arrest". What should you do?',
+    o: ['Stay on video and obey', 'Hang up and call 1930', 'Send money to prove innocence'], a: 1,
+    w: 'No agency arrests people over video calls. Hang up and report to 1930.' },
+  { q: 'Which link is most likely fake?',
+    o: ['https://www.onlinesbi.sbi', 'http://sbi-kyc-update.xyz/login', 'https://www.hdfcbank.com'], a: 1,
+    w: 'It uses the SBI name on an unofficial, high-abuse domain without HTTPS.' },
+  { q: 'A WhatsApp file named RTO_Challan.apk arrives. What do you do?',
+    o: ['Install it to pay the challan', 'Forward it to family', 'Delete it and never install it'], a: 2,
+    w: 'APK files from chats are a common way to steal OTPs and bank data.' },
+  { q: 'Who can legitimately ask for your OTP?',
+    o: ['Bank staff on a call', 'Nobody', 'Police officers'], a: 1,
+    w: 'OTPs are for you only. No genuine person asks for them.' },
+  { q: 'What is a strong sign of a scam message?',
+    o: ['Urgency plus a link and a payment request', 'A friend\'s name', 'A message in Kannada'], a: 0,
+    w: 'Urgency, a link and a request for money together are the typical scam pattern.' },
+  { q: 'You already paid a scammer. What is the first step?',
+    o: ['Wait a few days', 'Call 1930 immediately', 'Post about it on social media'], a: 1,
+    w: 'Speed matters. 1930 can help freeze the money trail quickly.' }
+];
+let answered = {};
+
+function drawQuiz() {
+  const box = document.getElementById('quizbox');
+  box.innerHTML = '';
+  QS.forEach(function (item, i) {
+    const d = document.createElement('div');
+    d.className = 'q';
+    const h = document.createElement('b');
+    h.textContent = (i + 1) + '. ' + item.q;
+    d.appendChild(h);
+    item.o.forEach(function (opt, j) {
+      const b = document.createElement('button');
+      b.className = 'opt';
+      b.textContent = opt;
+      if (answered[i] !== undefined) {
+        b.disabled = true;
+        if (j === item.a) b.classList.add('ok');
+        else if (j === answered[i]) b.classList.add('no');
+      }
+      b.onclick = function () { answered[i] = j; drawQuiz(); };
+      d.appendChild(b);
+    });
+    if (answered[i] !== undefined) {
+      const p = document.createElement('p');
+      p.className = 'why';
+      p.textContent = item.w;
+      d.appendChild(p);
+    }
+    box.appendChild(d);
+  });
+  if (Object.keys(answered).length === QS.length) {
+    const s = QS.filter(function (x, i) { return answered[i] === x.a; }).length;
+    const r = document.createElement('div');
+    r.className = 'panel';
+    r.innerHTML = '<b>Your score: ' + s + ' / ' + QS.length + '</b><p>' +
+      (s >= 5 ? 'Great awareness. Share these tips with family.' : 'Review the Learn tab and try again.') + '</p>';
+    const again = document.createElement('button');
+    again.className = 'go';
+    again.textContent = 'Retake quiz';
+    again.onclick = function () { answered = {}; drawQuiz(); window.scrollTo(0, 0); };
+    r.appendChild(again);
+    box.appendChild(r);
+  }
+}
+drawQuiz();
+</script>
+</body>
+</html>
